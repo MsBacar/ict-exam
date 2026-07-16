@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Advanced ICT Classroom Assessment (Fixed & Enhanced)</title>
+    <title>Advanced ICT Classroom Assessment (Cloud Database Integrated)</title>
     <style>
         :root {
             --bg-color: #0b1329;
@@ -26,7 +26,7 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            user-select: none; /* Disables standard highlighting of exam text */
+            user-select: none;
         }
 
         .container {
@@ -45,7 +45,6 @@
 
         h1, h2, h3 { color: var(--accent-color); text-align: center; margin-top: 0; }
 
-        /* Timer and Header layout */
         .test-header {
             display: flex;
             justify-content: space-between;
@@ -74,7 +73,6 @@
             font-size: clamp(0.8rem, 2vw, 1rem);
         }
 
-        /* Giant 3D Colorful Anagram Box Layout (Times 6 Bigger & Highly Dynamic) */
         .scrambled-container {
             display: flex;
             justify-content: center;
@@ -88,7 +86,7 @@
             display: inline-flex;
             justify-content: center;
             align-items: center;
-            width: clamp(75px, 15vw, 110px); /* Massive, highly adaptive size scaling */
+            width: clamp(75px, 15vw, 110px);
             height: clamp(75px, 15vw, 110px);
             font-size: clamp(2.5rem, 5vw, 4rem);
             font-weight: 900;
@@ -102,7 +100,6 @@
             text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
         }
 
-        /* Rainbow color configurations for boxes with matching dark shadows */
         .box-0 { background: linear-gradient(135deg, #ef4444, #dc2626); --shadow-color: #991b1b; }
         .box-1 { background: linear-gradient(135deg, #f97316, #ea580c); --shadow-color: #9a3412; }
         .box-2 { background: linear-gradient(135deg, #eab308, #ca8a04); --shadow-color: #854d0e; }
@@ -113,7 +110,6 @@
         .box-7 { background: linear-gradient(135deg, #a855f7, #9333ea); --shadow-color: #6b21a8; }
         .box-8 { background: linear-gradient(135deg, #ec4899, #db2777); --shadow-color: #9d174d; }
 
-        /* Form Inputs & Options */
         input[type="text"], select {
             width: 100%;
             padding: clamp(12px, 2.5vw, 18px);
@@ -135,9 +131,7 @@
         }
 
         @media (max-width: 600px) {
-            .identity-grid {
-                grid-template-columns: 1fr;
-            }
+            .identity-grid { grid-template-columns: 1fr; }
         }
 
         .options-container {
@@ -171,7 +165,6 @@
             font-weight: bold;
         }
 
-        /* Navigation controls */
         .nav-controls {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -180,12 +173,8 @@
         }
 
         @media (max-width: 600px) {
-            .nav-controls {
-                grid-template-columns: 1fr 1fr;
-            }
-            .submit-all-btn {
-                grid-column: span 2;
-            }
+            .nav-controls { grid-template-columns: 1fr 1fr; }
+            .submit-all-btn { grid-column: span 2; }
         }
 
         button {
@@ -206,7 +195,6 @@
         button:hover { opacity: 0.95; }
         button:active { transform: scale(0.98); }
 
-        /* Code and UI blocks */
         .code-block {
             background-color: #020617;
             color: #52b788;
@@ -220,7 +208,6 @@
             overflow-x: auto;
         }
 
-        /* Interactive Flowchart Render Canvas */
         .flowchart-canvas {
             display: flex;
             flex-direction: column;
@@ -243,18 +230,9 @@
             border: 2px solid transparent;
         }
 
-        .flow-terminal {
-            background-color: #ef4444;
-            border-radius: 20px;
-            border-color: #b91c1c;
-        }
-
-        .flow-process {
-            background-color: #3b82f6;
-            border-radius: 4px;
-            border-color: #1d4ed8;
-        }
-
+        .flow-terminal { background-color: #ef4444; border-radius: 20px; border-color: #b91c1c; }
+        .flow-process { background-color: #3b82f6; border-radius: 4px; border-color: #1d4ed8; }
+        
         .flow-decision {
             background-color: #eab308;
             clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
@@ -266,16 +244,8 @@
             align-items: center;
         }
 
-        .flow-io {
-            background-color: #a855f7;
-            transform: skew(-15deg);
-            border-color: #7e22ce;
-        }
-
-        .flow-io span {
-            display: block;
-            transform: skew(15deg);
-        }
+        .flow-io { background-color: #a855f7; transform: skew(-15deg); border-color: #7e22ce; }
+        .flow-io span { display: block; transform: skew(15deg); }
 
         .flow-line {
             width: 3px;
@@ -294,31 +264,11 @@
             font-size: 10px;
         }
 
-        .flow-branch {
-            display: flex;
-            justify-content: space-around;
-            width: 100%;
-        }
+        .flow-branch { display: flex; justify-content: space-around; width: 100%; }
+        .flow-branch-col { display: flex; flex-direction: column; align-items: center; }
 
-        .flow-branch-col {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        /* Leaderboard and Results */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
-
-        th, td {
-            padding: 12px;
-            text-align: left;
-            border-bottom: 1px solid #2a3454;
-        }
-
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #2a3454; }
         th { color: var(--accent-color); }
 
         .progress-bar-container {
@@ -348,7 +298,6 @@
             border-radius: 8px;
         }
 
-        /* Security Shield Warning Screen Overlay */
         .security-modal {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
@@ -378,7 +327,6 @@
 </head>
 <body>
 
-<!-- Security Lockout Screen -->
 <div id="security-modal" class="security-modal hidden">
     <div class="security-icon">🚨</div>
     <h1 style="color: var(--fail-color);">TEST ACCESS SYSTEM LOCKOUT</h1>
@@ -432,14 +380,12 @@
             <span>Progress Tracking Node</span>
         </div>
 
-        <!-- Section 1: Anagram Panel (Stripped of unnecessary wordiness) -->
         <div id="anagram-area">
             <div id="scrambled-word-container" class="scrambled-container"></div>
             <p id="anagram-clue" style="text-align: center; font-size: 1.25rem; color: var(--accent-color); font-weight: bold; margin-bottom: 10px;"></p>
             <input type="text" id="anagram-input" placeholder="Type unscrambled programming term here..." autocomplete="off">
         </div>
 
-        <!-- Section 2: Debugging / Analysis Area -->
         <div id="debug-area" class="hidden">
             <p id="debug-scenario" style="font-size: 1.15rem; margin-bottom: 15px; font-weight: 500;"></p>
             <div id="code-display" class="code-block"></div>
@@ -447,7 +393,6 @@
             <div id="options-display" class="options-container"></div>
         </div>
 
-        <!-- Adaptive Navigation Interface -->
         <div class="nav-controls">
             <button class="btn-prev" onclick="navigateQuestion(-1)">← Back</button>
             <button class="btn-skip" onclick="skipQuestion()">Skip</button>
@@ -495,17 +440,20 @@
 </div>
 
 <script>
-    // System Configurations
+    // =========================================================================
+    // PASTE YOUR COPIED GOOGLE APPS SCRIPT WEB APP URL BETWEEN THE QUOTES BELOW:
+    // =========================================================================
+    const GOOGLE_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyudnSYbDkFX2pctD6t9y1VPYXIAbLugxjAEo8uWPzYT0xGH0T5r81kFyrXdT-zDa4jGQ/exec";
+
     let currentStudent = "";
     let currentSection = "";
     let strikes = 3;
     let currentQuestionIndex = 0;
-    let timerDuration = 30 * 60; // 30 Minutes
+    let timerDuration = 30 * 60;
     let timerInterval = null;
     let masterQuestionBank = [];
-    let userAnswers = []; // Holds arrays indexing their selected options or string inputs
+    let userAnswers = [];
 
-    // Week 5 Anagram Sets (Strictly clean structure)
     const anagramPool = [
         { scrambled: "MHTIROGLA", correct: "ALGORITHM", hint: "Clue: A step-by-step logical sequence of instructions to solve a problem." },
         { scrambled: "WOLFTRACH", correct: "FLOWCHART", hint: "Clue: A diagrammatic layout visualizing an execution structure using standard symbols." },
@@ -514,131 +462,77 @@
         { scrambled: "RTOCENNOC", correct: "CONNECTOR", hint: "Clue: A directional arrow or structural symbol linking shapes securely inside a flowchart." }
     ];
 
-    // Debugging, Logic Analysis & Flowchart Pool (Fixed string interpolation bugs)
     const analysisPool = [
-        // ================= SYNTAX ERROR DEBUGGING ITEMS (1-10) =================
         {
             category: "syntax",
             scenario: "1. Syntax Debug: Locate the casing syntax error preventing this command from logging to the browser dashboard console.",
             code: "console.Log(\"Syntactical structure loaded perfectly\");",
-            options: [
-                "Change console.Log to lowercase console.log",
-                "Remove double quotes inside parameters",
-                "Remove the trailing semi-colon",
-                "Wrap the console string inside curly braces"
-            ],
+            options: ["Change console.Log to lowercase console.log", "Remove double quotes inside parameters", "Remove the trailing semi-colon", "Wrap the console string inside curly braces"],
             correct: 0
         },
         {
             category: "syntax",
             scenario: "2. Syntax Debug: Identify why the compiler fails with a 'SyntaxError: Unexpected token' on this constant variable declaration statement.",
             code: "const discountPercent = \"15%",
-            options: [
-                "The constant is missing a matching closing double quote (\") before semicolon",
-                "Variables declared with const must be integers only",
-                "The discountPercent identifier needs a preceding dollar sign",
-                "Replace the const keyword with let"
-            ],
+            options: ["The constant is missing a matching closing double quote (\") before semicolon", "Variables declared with const must be integers only", "The discountPercent identifier needs a preceding dollar sign", "Replace the const keyword with let"],
             correct: 0
         },
         {
             category: "syntax",
             scenario: "3. Syntax Debug: The dynamic check routine below fails to compile. Locate the bracket or grouping syntax error.",
             code: "if userAge >= 18 {\n    console.log(\"Access Granted\");\n}",
-            options: [
-                "Add an extra assignment operator (userAge === 18)",
-                "Add matching parenthesis around the conditional statement: (userAge >= 18)",
-                "Remove the curly braces enclosing console.log",
-                "Convert userAge parameter strings to single quotes"
-            ],
+            options: ["Add an extra assignment operator (userAge === 18)", "Add matching parenthesis around the conditional statement: (userAge >= 18)", "Remove the curly braces enclosing console.log", "Convert userAge parameter strings to single quotes"],
             correct: 1
         },
         {
             category: "syntax",
             scenario: "4. Syntax Debug: This JavaScript declaration structure crashes on compile. Identify the variable declaration naming syntax violation.",
             code: "let 5starStudentRating = true;",
-            options: [
-                "JavaScript variables cannot start with a numeric character",
-                "Boolean literal values must be written in uppercase",
-                "Replace let with constant value parameter initializations",
-                "Variable assignments require colon operators instead of equal signs"
-            ],
+            options: ["JavaScript variables cannot start with a numeric character", "Boolean literal values must be written in uppercase", "Replace let with constant value parameter initializations", "Variable assignments require colon operators instead of equal signs"],
             correct: 0
         },
         {
             category: "syntax",
             scenario: "5. Syntax Debug: Identify the illegal assignment syntax inside this loop structure.",
             code: "const loopLimit = 10;\nloopLimit = loopLimit + 1; // Fails here",
-            options: [
-                "A variable initialized with const is immutable and cannot be reassigned",
-                "Add trailing quotes to loopLimit variable updates",
-                "Use the triple equals operator instead of standard assignment",
-                "The calculation violates mathematical integer size limits"
-            ],
+            options: ["A variable initialized with const is immutable and cannot be reassigned", "Add trailing quotes to loopLimit variable updates", "Use the triple equals operator instead of standard assignment", "The calculation violates mathematical integer size limits"],
             correct: 0
         },
         {
             category: "syntax",
             scenario: "6. Syntax Debug: The conditional script below compiles but errors structurally. Identify the problematic placement of a punctuation symbol.",
             code: "let userScore = 90;\nif (userScore > 85);\n{\n    console.log(\"SFC Grade Cleared!\");\n}",
-            options: [
-                "The trailing semicolon after the conditional statement closes the IF logic context early",
-                "The variable userScore must be converted to local constant string bounds",
-                "Use triple brackets around SFC Grade Cleared values",
-                "Remove the opening curly brace on line 3"
-            ],
+            options: ["The trailing semicolon after the conditional statement closes the IF logic context early", "The variable userScore must be converted to local constant string bounds", "Use triple brackets around SFC Grade Cleared values", "Remove the opening curly brace on line 3"],
             correct: 0
         },
         {
             category: "syntax",
             scenario: "7. Syntax Debug: Debug the syntax failure in this comment tracking blocks.",
             code: "/* This function handles calculation metrics\nlet rate = 0.5;\nconsole.log(rate);",
-            options: [
-                "Change variable rate name declaration boundaries",
-                "The multi-line comment block is missing its closing terminator (*/)",
-                "Wrap the rate calculations in prompt strings",
-                "Remove line breaks from code statements"
-            ],
+            options: ["Change variable rate name declaration boundaries", "The multi-line comment block is missing its closing terminator (*/)", "Wrap the rate calculations in prompt strings", "Remove line breaks from code statements"],
             correct: 1
         },
         {
             category: "syntax",
             scenario: "8. Syntax Debug: The string interpolation template literal in this log fails to output variable contents. Locate the error.",
             code: "let systemName = \"Linux\";\nconsole.log('Operational Core running on: ${systemName}');",
-            options: [
-                "Use backticks (`) instead of single quotes (') to allow variable template interpolation syntax",
-                "Place systemName variables outside functional argument parentheses",
-                "Convert let structures to multi-line constants",
-                "Initialize SystemName with standard array formats"
-            ],
+            options: ["Use backticks (`) instead of single quotes (') to allow variable template interpolation syntax", "Place systemName variables outside functional argument parentheses", "Convert let structures to multi-line constants", "Initialize SystemName with standard array formats"],
             correct: 0
         },
         {
             category: "syntax",
             scenario: "9. Syntax Debug: This JavaScript function signature contains invalid delimiter syntax. Spot the typo.",
             code: "function computeMetrics(width; height) {\n    return width * height;\n}",
-            options: [
-                "Replace the semicolons inside function parameters with standard commas (,)",
-                "Change the parameter references from lowercase to uppercase",
-                "Remove parentheses from computational function parameter lists",
-                "Convert return values to double-quoted text blocks"
-            ],
+            options: ["Replace the semicolons inside function parameters with standard commas (,)", "Change the parameter references from lowercase to uppercase", "Remove parentheses from computational function parameter lists", "Convert return values to double-quoted text blocks"],
             correct: 0
         },
         {
             category: "syntax",
             scenario: "10. Syntax Debug: Identify why this comparative evaluation crashes at run-time with an invalid assignment reference error.",
             code: "let verifiedUser = \"John\";\nif (verifiedUser = \"Administrator\") {\n    console.log(\"Dashboard Open\");\n}",
-            options: [
-                "The evaluation uses assignment (=) instead of comparison (== or ===)",
-                "Wrap \"Administrator\" within a variable array object",
-                "Capitalize standard IF keywords",
-                "Enclose the string output inside curly brackets"
-            ],
+            options: ["The evaluation uses assignment (=) instead of comparison (== or ===)", "Wrap \"Administrator\" within a variable array object", "Capitalize standard IF keywords", "Enclose the string output inside curly brackets"],
             correct: 0
         },
-
-        // ================= FLOWCHART VISUAL DESIGN DIAGRAMS (11-13) =================
         {
             category: "flowchart",
             scenario: "11. Visual Diagram Analysis: Trace this sequence flow diagram. What will the output shape produce given score = 88?",
@@ -661,12 +555,7 @@
                     </div>
                 </div>
             `,
-            options: [
-                "Output: \"Pass\"",
-                "Output: \"Fail\"",
-                "Throws an error due to invalid decision criteria",
-                "Loop terminates without producing outputs"
-            ],
+            options: ["Output: \"Pass\"", "Output: \"Fail\"", "Throws an error due to invalid decision criteria", "Loop terminates without producing outputs"],
             correct: 0
         },
         {
@@ -681,12 +570,7 @@
                     <div class="flow-node flow-terminal">END</div>
                 </div>
             `,
-            options: [
-                "The diagram lacks standard flow direction indicator arrows",
-                "The Input execution state uses a Process rectangle shape instead of an input/output parallelogram",
-                "Terminal shapes cannot start or end without decision pathways",
-                "The system must have an intermediate logic loop running continuously"
-            ],
+            options: ["The diagram lacks standard flow direction indicator arrows", "The Input execution state uses a Process rectangle shape instead of an input/output parallelogram", "Terminal shapes cannot start or end without decision pathways", "The system must have an intermediate logic loop running continuously"],
             correct: 1
         },
         {
@@ -709,163 +593,95 @@
                     </div>
                 </div>
             `,
-            options: [
-                "ageVal = 17, status = \"Student\"",
-                "ageVal = 20, status = \"Worker\"",
-                "ageVal = 19, status = \"Student\"",
-                "ageVal = 15, status = \"Employee\""
-            ],
+            options: ["ageVal = 17, status = \"Student\"", "ageVal = 20, status = \"Worker\"", "ageVal = 19, status = \"Student\"", "ageVal = 15, status = \"Employee\""],
             correct: 2
         },
-
-        // ================= SYSTEMATIC CONCEPT & PROBLEM-SOLVING ANALYSES (14-25) =================
         {
             category: "concept",
             scenario: "14. Problem Solving: Trace variable state changes through this dry run process. What is the value of balance when the script ends?",
             code: "let balance = 100;\nlet deposit = 50;\nbalance = balance + deposit;\nbalance = balance - 20;",
-            options: [
-                "150",
-                "130",
-                "100",
-                "80"
-            ],
+            options: ["150", "130", "100", "80"],
             correct: 1
         },
         {
             category: "concept",
             scenario: "15. Logical Analysis: An online system checks parameters to render discount states. Which code sample returns 'true' when criteria are fully met?",
             code: "Criteria: Student must be enrolled (isEnrolled is true) AND have a score above 85.",
-            options: [
-                "isEnrolled && score > 85",
-                "isEnrolled || score > 85",
-                "isEnrolled != true && score > 85",
-                "isEnrolled === false || score < 85"
-            ],
+            options: ["isEnrolled && score > 85", "isEnrolled || score > 85", "isEnrolled != true && score > 85", "isEnrolled === false || score < 85"],
             correct: 0
         },
         {
             category: "concept",
             scenario: "16. Web Integration: An HTML document is parsed dynamically by browser engine scripts. How do you resolve elements reading null at rendering stages?",
             code: "HTML: <input id=\"studentData\">\nJS (At script top): let field = document.getElementById(\"studentData\").value;",
-            options: [
-                "Move the script element below input tags, or use the 'defer' keyword in script configuration",
-                "Remove the dynamic ID from input tags",
-                "Change document.getElementById into alert windows",
-                "Change let variables into standard constants"
-            ],
+            options: ["Move the script element below input tags, or use the 'defer' keyword in script configuration", "Remove the dynamic ID from input tags", "Change document.getElementById into alert windows", "Change let variables into standard constants"],
             correct: 0
         },
         {
             category: "concept",
             scenario: "17. SDLC Pipeline: An operations manager discovers major interface errors right after releasing an app update to production. Which SDLC stage was skipped or performed poorly?",
             code: "Scenario: User complaints flooded helpdesks because calculations errored post-update.",
-            options: [
-                "Requirements Gathering Phase",
-                "Design Phase",
-                "QA Testing & Verification Phase",
-                "Analysis and Resource Management Phase"
-            ],
+            options: ["Requirements Gathering Phase", "Design Phase", "QA Testing & Verification Phase", "Analysis and Resource Management Phase"],
             correct: 2
         },
         {
             category: "concept",
             scenario: "18. SDLC Modeling: Your product team spends weeks interviewing target focus groups to build detailed UX flow wireframes. Which SDLC phase are they executing?",
             code: "Activity: Gathering customer requirements, listing goals, mapping screen layouts.",
-            options: [
-                "Analysis and Design Phases",
-                "System Deployment Phase",
-                "Code Optimization Phase",
-                "System Maintenance Phase"
-            ],
+            options: ["Analysis and Design Phases", "System Deployment Phase", "Code Optimization Phase", "System Maintenance Phase"],
             correct: 0
         },
         {
             category: "concept",
             scenario: "19. Logical Analysis: Predict the final computed type output in JavaScript logs for the calculation expression below.",
             code: "let a = \"100\";\nlet b = 50;\nlet result = a / b;\nconsole.log(typeof result);",
-            options: [
-                "\"string\"",
-                "\"number\"",
-                "\"boolean\"",
-                "\"undefined\""
-            ],
+            options: ["\"string\"", "\"number\"", "\"boolean\"", "\"undefined\""],
             correct: 1
         },
         {
             category: "concept",
             scenario: "20. Concept Review: Review the Input-Process-Output (IPO) model. What represents processing in a grading application system?",
             code: "Inputs: Midterm exam grades, Homework scores, Attendance metrics.",
-            options: [
-                "Typing grades inside a physical textbox field",
-                "The mathematical average calculations executed internally by running code logic",
-                "Displaying the final GPA inside alert message boxes",
-                "Storing student profile lists into external databases"
-            ],
+            options: ["Typing grades inside a physical textbox field", "The mathematical average calculations executed internally by running code logic", "Displaying the final GPA inside alert message boxes", "Storing student profile lists into external databases"],
             correct: 1
         },
         {
             category: "concept",
             scenario: "21. Practical Problem Solving: A student checks registration data formats. What is stored in the status variable when the prompt finishes?",
             code: "let status = prompt(\"Enter status (Yes/No):\");\n// User types: Yes",
-            options: [
-                "A String data type containing \"Yes\"",
-                "A Boolean data type storing true",
-                "An undefined variable pointer",
-                "A Null reference object value"
-            ],
+            options: ["A String data type containing \"Yes\"", "A Boolean data type storing true", "An undefined variable pointer", "A Null reference object value"],
             correct: 0
         },
         {
             category: "concept",
             scenario: "22. Web Architecture: A student creates modern application prototypes. Distinguish CSS, HTML, and JavaScript roles correctly:",
             code: "Component Roles: Presentation styling, dynamic behavioral mechanics, page structure parsing.",
-            options: [
-                "HTML = Styling, CSS = Behavior, JavaScript = Structure",
-                "HTML = Structure, CSS = Presentation, JavaScript = Behavior",
-                "HTML = Behavior, CSS = Structure, JavaScript = Styling",
-                "HTML = Structure, CSS = Behavior, JavaScript = Styling"
-            ],
+            options: ["HTML = Styling, CSS = Behavior, JavaScript = Structure", "HTML = Structure, CSS = Presentation, JavaScript = Behavior", "HTML = Behavior, CSS = Structure, JavaScript = Styling", "HTML = Structure, CSS = Behavior, JavaScript = Styling"],
             correct: 1
         },
         {
             category: "concept",
             scenario: "23. Logic Dry Run: Analyze the state updates of this sequence. What is computed inside dynamic variables at runtime?",
             code: "let multiplier = 5;\nlet baseVal = 10;\nlet finalOut = baseVal * multiplier;\nmultiplier = 2;\n// What is current state value in finalOut?",
-            options: [
-                "50",
-                "20",
-                "10",
-                "100"
-            ],
+            options: ["50", "20", "10", "100"],
             correct: 0
         },
         {
             category: "concept",
             scenario: "24. Logic Debug: Debug variable mutability scope issues causing code executing loops to freeze.",
             code: "for (const index = 0; index < 5; index++) {\n    console.log(index);\n}",
-            options: [
-                "Declare variables using 'let' instead of 'const' to allow incremental value updates",
-                "Initialize index starting from 1 instead of 0",
-                "Wrap loop structures within bracket evaluations",
-                "Remove variable name declarations entirely"
-            ],
+            options: ["Declare variables using 'let' instead of 'const' to allow incremental value updates", "Initialize index starting from 1 instead of 0", "Wrap loop structures within bracket evaluations", "Remove variable name declarations entirely"],
             correct: 0
         },
         {
             category: "concept",
             scenario: "25. Conceptual SDLC: What is the primary focus of software developers when operating inside the Maintenance phase?",
             code: "Tasks: Server patches, bugs fixes, library updates, security configurations.",
-            options: [
-                "Drafting baseline client contract specs",
-                "Converting logic flow diagrams to dynamic scripts",
-                "Debugging production anomalies, resolving performance regressions, and issuing minor patch releases",
-                "Mapping data fields inside system architecture blueprints"
-            ],
+            options: ["Drafting baseline client contract specs", "Converting logic flow diagrams to dynamic scripts", "Debugging production anomalies, resolving performance regressions, and issuing minor patch releases", "Mapping data fields inside system architecture blueprints"],
             correct: 2
         }
     ];
 
-    // Fisher-Yates array shuffling algorithm
     function shuffle(array) {
         for (let i = array.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
@@ -874,7 +690,6 @@
         return array;
     }
 
-    // Launch quiz workspace
     function startQuiz() {
         const studentNameInput = document.getElementById("student-name").value.trim();
         const studentSectionInput = document.getElementById("student-section").value.trim();
@@ -887,52 +702,35 @@
         currentStudent = studentNameInput;
         currentSection = studentSectionInput;
 
-        // Shuffle 5 anagrams and 25 analysis questions independently
         const selectedAnagrams = shuffle([...anagramPool]).slice(0, 5);
         const selectedAnalysis = shuffle([...analysisPool]).slice(0, 25);
 
-        // Map unified database array indexes
         const anagramDeck = selectedAnagrams.map(item => ({
-            type: "anagram",
-            scrambled: item.scrambled,
-            clue: item.hint,
-            correct: item.correct
+            type: "anagram", scrambled: item.scrambled, clue: item.hint, correct: item.correct
         }));
 
         const analysisDeck = selectedAnalysis.map(item => ({
-            type: "analysis",
-            scenario: item.scenario,
-            code: item.code || null,
-            flowchart: item.flowchart || null,
-            options: item.options,
-            correct: item.correct
+            type: "analysis", scenario: item.scenario, code: item.code || null, flowchart: item.flowchart || null, options: item.options, correct: item.correct
         }));
 
         masterQuestionBank = [...anagramDeck, ...analysisDeck];
         userAnswers = Array(masterQuestionBank.length).fill("");
 
-        // Switch panels
         document.getElementById("welcome-screen").classList.add("hidden");
         document.getElementById("quiz-screen").classList.remove("hidden");
 
-        // Activate core browser workspace lock systems
         initSecurityLock();
         startTimer();
         renderQuestion();
     }
 
-    // Modern Classroom Anti-Cheat Shields
     function initSecurityLock() {
-        // 1. Lock basic shortcuts & diagnostic key bounds
         document.addEventListener('keydown', handleCheatingKeydown);
-        // 2. Lock context menus (Right clicks)
         document.addEventListener('contextmenu', e => e.preventDefault());
-        // 3. Prevent Copy/Paste/Cut data theft
         document.addEventListener('copy', e => e.preventDefault());
         document.addEventListener('paste', e => e.preventDefault());
         document.addEventListener('cut', e => e.preventDefault());
 
-        // 4. Track focus switches (leaving window)
         window.addEventListener('blur', registerCheatStrike);
         document.addEventListener('visibilitychange', () => {
             if (document.hidden) registerCheatStrike();
@@ -940,11 +738,11 @@
     }
 
     function handleCheatingKeydown(e) {
-        const isInspectionKey = e.keyCode === 123 || // F12
-            (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) || // Ctrl+Shift+I/J/C
-            (e.ctrlKey && e.keyCode === 85); // Ctrl+U (view source)
+        const isInspectionKey = e.keyCode === 123 || 
+            (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) || 
+            (e.ctrlKey && e.keyCode === 85);
         
-        const isClipboardKey = e.ctrlKey && (e.keyCode === 67 || e.keyCode === 86 || e.keyCode === 88); // Ctrl+C/V/X
+        const isClipboardKey = e.ctrlKey && (e.keyCode === 67 || e.keyCode === 86 || e.keyCode === 88);
 
         if (isInspectionKey || isClipboardKey) {
             e.preventDefault();
@@ -953,7 +751,6 @@
     }
 
     function registerCheatStrike() {
-        // Prevent strike triggers if test is finished
         if (document.getElementById("quiz-screen").classList.contains("hidden")) return;
 
         strikes--;
@@ -967,13 +764,11 @@
     }
 
     function triggerLockout(msg) {
-        // Disable window events to stop alert loops
         window.removeEventListener('blur', registerCheatStrike);
         document.getElementById("security-message").innerText = msg;
         document.getElementById("security-modal").classList.remove("hidden");
     }
 
-    // Main Countdown Timer Logic
     function startTimer() {
         timerInterval = setInterval(() => {
             timerDuration--;
@@ -988,16 +783,12 @@
         }, 1000);
     }
 
-    // Adaptive Question Drawing Logic
     function renderQuestion() {
         const qData = masterQuestionBank[currentQuestionIndex];
-        
-        // Progress Bars & Numbers
         const progressPercentage = (currentQuestionIndex / masterQuestionBank.length) * 100;
         document.getElementById("progress").style.width = `${progressPercentage}%`;
         document.getElementById("question-number").innerText = `Question ${currentQuestionIndex + 1} of ${masterQuestionBank.length}`;
 
-        // Load visual panels depending on assessment structure
         if (qData.type === "anagram") {
             document.getElementById("question-type-badge").innerText = "Part 1: Scrambled Term";
             document.getElementById("anagram-area").classList.remove("hidden");
@@ -1005,19 +796,14 @@
             document.getElementById("anagram-clue").innerText = qData.clue;
 
             renderGiant3DLetters(qData.scrambled);
-            
-            // Re-populate saved input
             document.getElementById("anagram-input").value = userAnswers[currentQuestionIndex] || "";
             document.getElementById("anagram-input").focus();
-
         } else {
             document.getElementById("question-type-badge").innerText = "Part 2: Code Debugging";
             document.getElementById("anagram-area").classList.add("hidden");
             document.getElementById("debug-area").classList.remove("hidden");
-            
             document.getElementById("debug-scenario").innerText = qData.scenario;
 
-            // Render interactive code visualizer only if needed
             const codeBlock = document.getElementById("code-display");
             if (qData.code) {
                 codeBlock.classList.remove("hidden");
@@ -1026,7 +812,6 @@
                 codeBlock.classList.add("hidden");
             }
 
-            // Render vector flowcharts if active
             const flowchartDiv = document.getElementById("flowchart-container");
             if (qData.flowchart) {
                 flowchartDiv.classList.remove("hidden");
@@ -1036,7 +821,6 @@
                 flowchartDiv.innerHTML = "";
             }
 
-            // Build multiple choice answers
             const optionsDiv = document.getElementById("options-display");
             optionsDiv.innerHTML = "";
 
@@ -1053,14 +837,11 @@
         }
     }
 
-    // Creates the giant 3D box letter animations dynamically
     function renderGiant3DLetters(word) {
         const container = document.getElementById("scrambled-word-container");
         container.innerHTML = "";
-        
         word.split("").forEach((letter, idx) => {
             const letterEl = document.createElement("div");
-            // Distribute rainbow box colors dynamically
             const colorClass = `box-${idx % 9}`;
             letterEl.className = `letter-box ${colorClass}`;
             letterEl.innerText = letter;
@@ -1068,7 +849,6 @@
         });
     }
 
-    // State Tracking logic
     function selectOption(idx) {
         userAnswers[currentQuestionIndex] = idx;
         const buttons = document.querySelectorAll(".option-btn");
@@ -1081,7 +861,6 @@
         });
     }
 
-    // Saves inputs during slide changes
     function saveActiveResponse() {
         const qData = masterQuestionBank[currentQuestionIndex];
         if (qData.type === "anagram") {
@@ -1090,7 +869,6 @@
         }
     }
 
-    // Dynamic Navigation Controls
     function navigateQuestion(step) {
         saveActiveResponse();
         const nextTarget = currentQuestionIndex + step;
@@ -1105,7 +883,6 @@
 
     function skipQuestion() {
         saveActiveResponse();
-        // Skip moves index forward leaving target index empty
         if (currentQuestionIndex < masterQuestionBank.length - 1) {
             currentQuestionIndex++;
             renderQuestion();
@@ -1124,7 +901,6 @@
         }
 
         if (confirm(promptMessage)) {
-            // Unregister blur tracking before ending quiz
             window.removeEventListener('blur', registerCheatStrike);
             clearInterval(timerInterval);
             showRatingScreen();
@@ -1143,7 +919,6 @@
         document.getElementById("rating-screen").classList.remove("hidden");
     }
 
-    // Computing and printing final scoring cards
     function saveResults() {
         let correctAnswersCount = 0;
 
@@ -1164,6 +939,11 @@
         const finalPercentage = Math.round((correctAnswersCount / totalItemsCount) * 100);
         const selfRatingSelect = document.getElementById("self-rating").value;
 
+        document.getElementById("rating-screen").classList.add("hidden");
+        document.getElementById("results-screen").classList.remove("hidden");
+
+        renderScoreCard(correctAnswersCount, totalItemsCount, finalPercentage);
+
         const record = {
             name: currentStudent,
             section: currentSection,
@@ -1171,19 +951,42 @@
             rating: selfRatingSelect
         };
 
-        // Cache results locally
-        let leaderboardData = JSON.parse(localStorage.getItem("ict_leaderboard")) || [];
-        leaderboardData.push(record);
-        leaderboardData.sort((a, b) => b.score - a.score);
-        localStorage.setItem("ict_leaderboard", JSON.stringify(leaderboardData));
+        const containerRows = document.getElementById("leaderboard-rows");
 
-        renderResults(correctAnswersCount, totalItemsCount, finalPercentage);
+        if (GOOGLE_WEB_APP_URL === "YOUR_SCRIPT_URL_HERE") {
+            // Local fallback logic if URL isn't configured yet
+            containerRows.innerHTML = "<tr><td colspan='5' style='text-align:center;color:var(--text-muted);'>Demo Mode: Connect your Google Web App URL to track live class standings.</td></tr>";
+            let leaderboardData = JSON.parse(localStorage.getItem("ict_leaderboard")) || [];
+            leaderboardData.push(record);
+            leaderboardData.sort((a, b) => b.score - a.score);
+            localStorage.setItem("ict_leaderboard", JSON.stringify(leaderboardData));
+            buildLeaderboardTable(leaderboardData);
+        } else {
+            containerRows.innerHTML = "<tr><td colspan='5' style='text-align:center;color:var(--accent-color);'>Syncing metrics securely with cloud database...</td></tr>";
+            
+            // Secure dual-fetch workflow (Bypasses preflight restrictions + pulls dynamic rows safely)
+            fetch(GOOGLE_WEB_APP_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain" },
+                body: JSON.stringify(record)
+            })
+            .then(() => {
+                containerRows.innerHTML = "<tr><td colspan='5' style='text-align:center;color:var(--accent-color);'>Analyzing cloud records and rendering ranks...</td></tr>";
+                return fetch(GOOGLE_WEB_APP_URL);
+            })
+            .then(res => res.json())
+            .then(globalLeaderboard => {
+                buildLeaderboardTable(globalLeaderboard);
+            })
+            .catch(err => {
+                console.error(err);
+                containerRows.innerHTML = "<tr><td colspan='5' style='text-align:center;color:var(--fail-color);'>Database connection error. Displaying local device cache instead.</td></tr>";
+            });
+        }
     }
 
-    function renderResults(rawScore, maxScore, percentage) {
-        document.getElementById("rating-screen").classList.add("hidden");
-        document.getElementById("results-screen").classList.remove("hidden");
-
+    function renderScoreCard(rawScore, maxScore, percentage) {
         const scoreDiv = document.getElementById("score-output");
         const quoteDiv = document.getElementById("quote-display");
         const passingScore = 85;
@@ -1197,15 +1000,15 @@
             scoreDiv.innerHTML += `<span style="color: var(--fail-color);">REMEDIATION REQUIRED</span>`;
             quoteDiv.innerText = "💡 \"Debugging is how we refine our mental compilers. Every error is an opportunity to trace structural logic. Double-down on syntax and logic flow, re-evaluate constraints, and try again!\"";
         }
+    }
 
-        // Render Classroom Leaderboard entries (with Section display)
-        const recordsList = JSON.parse(localStorage.getItem("ict_leaderboard")) || [];
+    function buildLeaderboardTable(recordsList) {
         const containerRows = document.getElementById("leaderboard-rows");
         containerRows.innerHTML = "";
 
         recordsList.forEach((entry, idx) => {
             const tr = document.createElement("tr");
-            if (entry.name === currentStudent && entry.section === currentSection && entry.score === percentage) {
+            if (entry.name === currentStudent && entry.section === currentSection) {
                 tr.style.backgroundColor = "#2a3454";
                 tr.style.fontWeight = "bold";
             }
